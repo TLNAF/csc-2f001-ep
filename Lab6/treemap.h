@@ -18,6 +18,30 @@ struct treemap_t    {
         node_t(node_t* parent) : parent (parent), left(nullptr), right(nullptr) {};
     };
 
+    struct iterator_t   {
+        node_t* cur;
+        iterator_t(node_t* root) : cur (root)  {
+            while (cur != nullptr && cur->left != nullptr)    {
+                cur = cur->left;
+            }
+        };
+        void next() {
+            if (cur == nullptr) return;
+            if (cur->right != nullptr)  {
+                cur = cur->right;
+                while (cur->left != nullptr)    {
+                    cur = cur->left;
+                }
+            }
+            else    {
+                while (cur->parent != nullptr && cur == cur->parent->right) {
+                    cur = cur->parent;
+                }
+                cur = cur->parent;
+            }
+        }
+    };
+
     node_t* root;
     treemap_t() : root(nullptr)   {};
     node_t* lookup(node_t** pcur, node_t* parent, const K* key, bool create)    {
@@ -48,6 +72,7 @@ struct treemap_t    {
         }
         return search->value;
     }
+
     void display_helper(node_t* curr, std::string prefix)   {
         if (curr == nullptr)    {
             return;
@@ -58,6 +83,10 @@ struct treemap_t    {
     }
     void display()  {
         display_helper(root, "");
+    }
+
+    iterator_t begin()  {
+        return iterator_t {root};
     }
 };
 
