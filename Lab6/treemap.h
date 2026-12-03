@@ -48,6 +48,17 @@ struct treemap_t    {
         }
         return search->value;
     }
+    void display_helper(node_t* curr, std::string prefix)   {
+        if (curr == nullptr)    {
+            return;
+        }
+        display_helper(curr->left, prefix + "  ");
+        std::cout << prefix << "(" << curr->key << ", " << curr->value << ")" << std::endl;
+        display_helper(curr->right, prefix + "  ");
+    }
+    void display()  {
+        display_helper(root, "");
+    }
 };
 
 #endif
