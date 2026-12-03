@@ -47,8 +47,8 @@ struct treemap_t    {
         bool operator != (const iterator_t& it) const {
             return this->cur != it.cur;
         }
-        iterator_t end()    {
-            return iterator_t(nullptr);
+        pair_t& operator *()    {
+            return *cur;
         }   
     };
 
@@ -102,6 +102,10 @@ struct treemap_t    {
     V& operator [] (const K& key)   {
         node_t* node = lookup(&root, nullptr, &key, true);
         return node->value; 
+    }
+
+    iterator_t end()    {
+        return iterator_t(nullptr);
     }
 };
 
