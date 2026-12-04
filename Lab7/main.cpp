@@ -1,10 +1,40 @@
 #include "treemap.h"
 #include <string>
 
+struct account_t    {
+    double balance;
+    std::string note;
+    account_t() : balance(0), note("")  {};
+    account_t(double bal) : balance(bal), note("")  {};
+};
+
+std::ostream& operator << (std::ostream& os, const account_t& account)  {
+    os << account.balance << "€";
+    if (account.note != "") {
+        os << " (" << account.note << ")";
+    }
+    return os;
+}
+
+struct lanister_t   {
+    std::string name;
+    lanister_t ()   {};
+    lanister_t (const char* name) : name (name)  {};
+    bool operator < (const lanister_t& lanister) const  {
+        return name < lanister.name;
+    }
+    bool operator == (const lanister_t& lanister) const {
+        return name == lanister.name;
+    }
+};
+
+std::ostream& operator << (std::ostream& os, const lanister_t& lanister)    {
+    os << lanister.name << " Lanister";
+    return os;
+}
+
 int main () {
-    treemap_t<std::string, double>::pair_t pair = {"Tyrion", 2.0};
-    std::cout << pair.key << ": " << pair.value << "€" << std::endl;
-    treemap_t<std::string, double> map;
+    treemap_t<lanister_t, account_t> map;
     std::string name;
 
     map["Tyrion"] = 2;
@@ -22,5 +52,9 @@ int main () {
     for(auto& [key, value]: map) {
         std::cout << key << " => " << value << std::endl;
     }
+
+    account_t a = 42;
+    a.note = "best client ever";
+    std::cout << a << std::endl;
     return 0;
-};
+}

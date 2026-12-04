@@ -15,7 +15,7 @@ struct treemap_t    {
         node_t* parent;
         node_t* left;
         node_t* right;
-        node_t(node_t* parent) : parent (parent), left(nullptr), right(nullptr) {};
+        node_t(node_t* parent) : parent(parent), left(nullptr), right(nullptr) {};
     };
 
     struct iterator_t   {
@@ -63,7 +63,7 @@ struct treemap_t    {
         }
         node_t* curr = *pcur;
         if (curr->key == *key)  return curr;
-        if (curr->key > *key)   return lookup(&curr->left, curr, key, create);
+        if (*key < curr->key)   return lookup(&curr->left, curr, key, create);
         return lookup(&curr->right, curr, key, create); // else
     }
 
