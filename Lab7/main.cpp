@@ -1,5 +1,6 @@
 #include "treemap.h"
 #include <string>
+#include <map>
 
 struct account_t    {
     double balance;
@@ -34,7 +35,7 @@ std::ostream& operator << (std::ostream& os, const lanister_t& lanister)    {
 }
 
 int main () {
-    treemap_t<lanister_t, account_t> map;
+    std::map<lanister_t, account_t> map;
     std::string name;
 
     map["Tyrion"] = 2;
@@ -47,7 +48,7 @@ int main () {
     map["Martyn"] = 32;
     map["Willem"] = 6;
     std::cout << map.at("Kevan") << std::endl;
-    map.display();
+    // map.display();
 
     for(auto& [key, value]: map) {
         std::cout << key << " => " << value << std::endl;
